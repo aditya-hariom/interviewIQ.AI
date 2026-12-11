@@ -15,9 +15,18 @@
 
 **Your 24/7 AI Mock Interview Partner — practice with voice avatars, get instant scoring, track your progress, and export PDF reports.**
 
-[Overview](#-overview) • [Features](#-key-features) • [Tech Stack](#-tech-stack) • [User Flow](#-user-flow) • [Project Structure](#-project-structure) • [Setup Guide](#-getting-started) • [API Reference](#-api-reference)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20App-10b981?style=for-the-badge&logo=render&logoColor=white)](https://interviewiq-frontend-7jk1.onrender.com)
+
+[Live Demo](#-live-demo) • [Overview](#-overview) • [Features](#-key-features) • [Tech Stack](#-tech-stack) • [User Flow](#-user-flow) • [Project Structure](#-project-structure) • [Setup Guide](#-getting-started) • [API Reference](#-api-reference)
 
 </div>
+
+---
+
+## 🌐 Live Demo
+
+- **Frontend App:** https://interviewiq-frontend-7jk1.onrender.com
+- **Backend API:** https://interviewiq-ai-1-60o1.onrender.com *(Free tier may take ~30–50s to wake up on first request)*
 
 ---
 
@@ -204,6 +213,7 @@ npm run dev
 | :--- | :--- |
 | `VITE_FIREBASE_APIKEY` | Firebase Web API key for Google Sign-In |
 | `VITE_RAZORPAY_KEY_ID` | Public Razorpay Key ID for opening the Checkout modal |
+| `VITE_SERVER_URL` | Backend API base URL (optional; defaults to `localhost:8000` in dev) |
 
 ---
 
