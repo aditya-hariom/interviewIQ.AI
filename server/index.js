@@ -13,18 +13,24 @@ import paymentRouter from "./routes/payment.route.js"
 const app = express()
 const allowedOrigins = [
     "http://localhost:5173",
+    "https://interviewiq-frontend-7jk1.onrender.com",
     ...(process.env.CLIENT_URL ? process.env.CLIENT_URL.split(",").map((u) => u.trim()) : []),
 ]
 
-app.use(cors({
+const corsOptions = {
     origin: (origin, callback) => {
         if (!origin || allowedOrigins.includes(origin) || /^https:\/\/interviewiq.*\.onrender\.com$/.test(origin)) {
             return callback(null, true)
         }
         return callback(new Error("Not allowed by CORS"))
     },
-    credentials: true
-}))
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+}
+
+app.use(cors(corsOptions))
+app.options(/.*/, cors(corsOptions))
 
 app.use(express.json())
 app.use(cookieParser())
