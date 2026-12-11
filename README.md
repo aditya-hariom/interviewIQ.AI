@@ -1,4 +1,4 @@
-# 🚀 InterviewIQ.AI
+# 🚀 InterviewIQ.AI 🤖✨
 
 <div align="center">
 
@@ -13,59 +13,59 @@
 [![Razorpay](https://img.shields.io/badge/Payments-Razorpay-02042b?style=flat-square&logo=razorpay&logoColor=3395ff)](https://razorpay.com/)
 [![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg?style=flat-square)](https://opensource.org/licenses/ISC)
 
-**Master your next tech interview with intelligent, AI-powered mock interviews, real-time voice avatars, and instant PDF performance reports.**
+**InterviewIQ.AI** is an AI-powered mock interview preparation platform designed to help candidates build confidence, refine their communication skills, and ace real-world job interviews. By combining AI-driven resume parsing, customized question generation, interactive voice-synchronized avatars, and instant performance feedback, InterviewIQ.AI acts as a personal, 24/7 mock interviewer.
 
-[Features](#-features) • [Tech Stack](#-tech-stack) • [Project Structure](#-project-structure) • [Getting Started](#-getting-started) • [Environment Variables](#-environment-variables) • [API Endpoints](#-api-endpoints) • [Roadmap](#-roadmap)
+[Key Features](#-key-features) • [Tech Stack](#-tech-stack) • [Project Structure](#-project-structure) • [Environment Variables](#-environment-variables) • [Installation & Setup](#-installation--setup) • [User Journey](#-user-journey--core-flow) • [API Reference](#-api-reference)
 
 </div>
 
 ---
 
-## 📖 Overview
+## 🌟 Key Features
 
-**InterviewIQ.AI** is a full-stack, AI-powered mock interview platform designed to help job seekers practice technical and HR/behavioral interviews. By combining PDF resume parsing, tailored question generation, synchronized voice-and-video AI avatars with speech-to-text input, instant answer evaluation, interactive analytics, downloadable PDF reports, and Razorpay credit top-ups, InterviewIQ simulates realistic interview rounds from end to end.
-
----
-
-## ✨ Features
-
-- 🎯 **Tailored Interview Setup**: Customize interview sessions by job role, experience level, and interview mode (`Technical` or `HR`).
-- 📄 **Resume PDF Parsing**: Upload your resume PDF; the backend extracts text with `pdfjs-dist` and parses role, experience, projects, and skills via OpenRouter AI to personalize questions.
-- 🎙️ **Interactive Voice & Video AI Interviewer**:
-  - Animated male/female AI avatars synchronized with browser **Web Speech API** (`speechSynthesis` for spoken questions/feedback and `webkitSpeechRecognition` for live voice-to-text answers, with mic toggle).
-  - Timed questions progressing from easy to hard.
-- 📊 **Real-Time Evaluation & Analytics Dashboard**:
-  - Instant feedback and scoring (`0–10`) across **Confidence**, **Communication**, and **Correctness**.
-  - Interactive score trend chart (`Recharts`) and circular overall performance indicator (`react-circular-progressbar`).
-- 📑 **Downloadable PDF Performance Reports**: Export structured A4 interview reports with overall score, skill breakdown, advice, and a question-by-question feedback table (`jsPDF` + `jspdf-autotable`).
-- 🗄️ **Persistent Interview History**: View all past interviews (`/history`) and reopen full analytics reports (`/report/:id`) stored in MongoDB.
-- 🔐 **Google + JWT Cookie Authentication**: Firebase Google Sign-In paired with HTTP-only JWT session cookies.
-- 💳 **Credits & Razorpay Payments**: Built-in credit system (50 credits per interview) with a `/pricing` page and Razorpay checkout + HMAC-SHA256 payment verification (`Starter Pack`: ₹100 / 150 credits, `Pro Pack`: ₹500 / 650 credits).
+- **📄 AI Resume Analyzer**: Upload your resume in PDF format. The backend extracts text using `pdfjs-dist` and leverages OpenAI's `gpt-4o-mini` (via OpenRouter) to identify your role, experience level, core projects, and technical skills automatically.
+- **⚙️ Customizable Interview Sessions**: Set up tailored mock interviews by choosing your target role, experience level, and mode (**Technical** or **HR**), or use the auto-extracted resume details.
+- **🎭 Real-Time Voice & Video Avatars**:
+  - Live animated female/male AI avatars (`female-ai.mp4` / `male-ai.mp4`) synchronized with browser Speech Synthesis.
+  - Interactive speech support using the **Web Speech API** (`webkitSpeechRecognition` for live speech-to-text response tracking with mic toggle, and `speechSynthesis` for natural voice pacing).
+  - Time-limited questions following a structured difficulty curve:
+    - *Question 1 & 2* → Easy (`60s` limit)
+    - *Question 3 & 4* → Medium (`90s` limit)
+    - *Question 5* → Hard (`120s` limit)
+- **📊 Real-Time AI Evaluation**: Submissions are graded immediately on a scale of `0–10` across three categories:
+  - **Confidence**: Focuses on clarity, speed, and presentation.
+  - **Communication**: Evaluates simplicity and structure.
+  - **Correctness**: Assesses relevance and accuracy.
+  - *Provides instant, constructive, 10–15 word professional feedback.*
+- **📈 Rich Analytics Dashboard**: View overall score indicators, skill evaluations, and question-by-question performance trends using interactive charts (`Recharts` and `react-circular-progressbar`).
+- **🗂️ History Tracking**: Track past interviews, inspect status and scores, and revisit previous reports anytime.
+- **📄 Professional PDF Reports**: Download structured A4 performance reports containing scores, advice, and detailed question-by-question breakdowns using `jsPDF` and `jspdf-autotable`.
+- **💳 Built-In Credits & Payments**: New users start with **1000 free credits** (`50` credits consumed per interview) and can top up credits using the integrated **Razorpay Payment Gateway** (`Starter Pack`: ₹100 for 150 credits; `Pro Pack`: ₹500 for 650 credits).
 
 ---
 
 ## 🛠️ Tech Stack
 
 ### Frontend (`/client`)
-- **Framework**: [React 19](https://react.dev/) + [Vite 8](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **State Management**: [Redux Toolkit](https://redux-toolkit.js.org/) + React-Redux
-- **Routing**: [React Router DOM v7](https://reactrouter.com/)
-- **Animations & Icons**: [Motion](https://motion.dev/) & [React Icons](https://react-icons.github.io/react-icons/)
-- **Charts & Progress UI**: [Recharts](https://recharts.org/) & [react-circular-progressbar](https://www.npmjs.com/package/react-circular-progressbar)
-- **PDF Export**: [jsPDF](https://github.com/parallax/jsPDF) & [jsPDF-AutoTable](https://github.com/simonbengtsson/jsPDF-AutoTable)
-- **HTTP Client**: [Axios](https://axios-http.com/)
-- **Auth Provider**: [Firebase Authentication](https://firebase.google.com/)
+- **Framework**: React 19 + Vite 8
+- **State Management**: Redux Toolkit (auth tracking & profile info)
+- **Routing**: React Router DOM (v7)
+- **Styling**: Tailwind CSS (v4)
+- **Animations**: Motion (`motion`) & React Icons
+- **Visual Analytics**: Recharts, React Circular Progressbar
+- **PDF Generation**: jsPDF, jsPDF AutoTable
+- **HTTP Client**: Axios
 - **Browser APIs**: Web Speech API (`SpeechSynthesis`, `webkitSpeechRecognition`)
 
 ### Backend (`/server`)
-- **Runtime**: [Node.js](https://nodejs.org/) (ES Modules)
-- **Framework**: [Express.js 5](https://expressjs.com/)
-- **Database**: [MongoDB](https://www.mongodb.com/) with [Mongoose](https://mongoosejs.com/)
-- **AI Integration**: [OpenRouter API](https://openrouter.ai/)
-- **Payments**: [Razorpay Node SDK](https://razorpay.com/docs/payments/server-integration/nodejs/) + `crypto` signature verification
-- **File Handling & PDF Extraction**: [Multer](https://github.com/expressjs/multer) & [PDF.js (`pdfjs-dist`)](https://mozilla.github.io/pdf.js/)
-- **Security & Tokens**: [JSON Web Tokens (JWT)](https://jwt.io/), [Cookie-Parser](https://github.com/expressjs/cookie-parser), [CORS](https://github.com/expressjs/cors)
+- **Runtime**: Node.js (ES Modules)
+- **Framework**: Express.js (v5)
+- **Database**: MongoDB (via Mongoose ODM)
+- **Authentication**: Firebase Google Authentication (Client SDK) + JWT Cookies (HTTP-only)
+- **File Upload**: Multer
+- **PDF Parsing**: `pdfjs-dist`
+- **Payment Processing**: Razorpay Node SDK + `crypto` signature verification
+- **AI Engine**: OpenRouter API (`openai/gpt-4o-mini`)
 
 ---
 
@@ -73,28 +73,54 @@
 
 ```text
 interviewIQ.AI/
-├── client/                         # Frontend Application (React + Vite)
+├── client/                         # Frontend Application (Vite + React)
 │   ├── public/                     # Static assets
 │   ├── src/
-│   │   ├── assets/                 # Images and AI avatar videos (Videos/)
-│   │   ├── components/             # UI components (Navbar, Footer, AuthModel, Step1SetUp, Step2Interview, Step3Report, Timer)
-│   │   ├── pages/                  # Route pages (Home, Auth, InterviewPage, InterviewHistory, InterviewReport, Pricing)
-│   │   ├── redux/                  # Redux store and userSlice
-│   │   ├── utils/                  # Firebase config & helpers
-│   │   ├── App.jsx                 # App routes and auth hydration
-│   │   ├── main.jsx                # React root entry point
-│   │   └── index.css               # Global Tailwind CSS styles
+│   │   ├── assets/                 # Images, icons, and AI avatar videos
+│   │   │   └── Videos/             # male-ai.mp4 & female-ai.mp4
+│   │   ├── components/             # Reusable layouts and step managers
+│   │   │   ├── AuthModel.jsx       # Google sign-in modal wrapper
+│   │   │   ├── Footer.jsx          # Footer component
+│   │   │   ├── Navbar.jsx          # Top navigation, credits & user menu
+│   │   │   ├── Step1SetUp.jsx      # Interview configuration & resume parsing
+│   │   │   ├── Step2Interview.jsx  # Avatar rendering & Web Speech recognition
+│   │   │   ├── Step3Report.jsx     # Analytics dashboard & PDF export
+│   │   │   └── Timer.jsx           # Custom circular time tracker
+│   │   ├── pages/                  # Main route views
+│   │   │   ├── Auth.jsx            # Login gateway using Google OAuth
+│   │   │   ├── Home.jsx            # Landing & dashboard view
+│   │   │   ├── InterviewHistory.jsx # List of previous sessions
+│   │   │   ├── InterviewPage.jsx   # Multi-step interview container
+│   │   │   ├── InterviewReport.jsx # Saved report viewer
+│   │   │   └── Pricing.jsx         # Credit plans & Razorpay checkout
+│   │   ├── redux/                  # Redux slices and global store
+│   │   ├── utils/                  # Firebase client helper
+│   │   ├── App.jsx                 # Route mapping & user fetcher
+│   │   ├── index.css               # Tailwind CSS configuration
+│   │   └── main.jsx                # React root entry point
 │   ├── index.html
 │   ├── package.json
 │   └── vite.config.js
 │
-├── server/                         # Backend API (Node.js + Express)
-│   ├── config/                     # MongoDB connection & JWT token helper
-│   ├── controllers/                # Route controllers (auth, user, interview, payment)
-│   ├── middlewares/                # Auth (isAuth) and Multer upload middlewares
-│   ├── models/                     # Mongoose schemas (User, Interview, Payment)
-│   ├── routes/                     # Express API routes (auth, user, interview, payment)
-│   ├── services/                   # OpenRouter AI & Razorpay services
+├── server/                         # Backend API Service (Express)
+│   ├── config/                     # DB connector & JWT token generator
+│   ├── controllers/                # Route controller layers
+│   │   ├── auth.controllers.js
+│   │   ├── interview.controller.js
+│   │   ├── payment.controller.js
+│   │   └── user.controller.js
+│   ├── middlewares/                # Auth and upload middlewares
+│   │   ├── isAuth.js               # JWT cookie authenticator
+│   │   └── multer.js               # Local temporary resume storage
+│   ├── models/                     # Mongoose schemas
+│   │   ├── interview.model.js
+│   │   ├── payment.model.js
+│   │   └── user.model.js
+│   ├── public/                     # Temporary Multer upload directory
+│   ├── routes/                     # Express API routes
+│   ├── services/                   # External service integrations
+│   │   ├── openRouter.service.js   # AI prompts and OpenRouter API handler
+│   │   └── razorpay.service.js     # Razorpay client instance builder
 │   ├── index.js                    # Server entry point
 │   └── package.json
 │
@@ -103,128 +129,121 @@ interviewIQ.AI/
 
 ---
 
-## ⚙️ Getting Started
+## ⚙️ Environment Variables
 
-### Prerequisites
+Before starting the applications, configure the `.env` files in both the `server` and `client` directories.
 
-Ensure you have the following installed on your machine:
-- [Node.js](https://nodejs.org/) (v18.x or later recommended)
-- [MongoDB](https://www.mongodb.com/) (Local instance or [MongoDB Atlas](https://www.mongodb.com/cloud/atlas))
-- Git
+### 1. Backend (`/server/.env`)
+Create a file named `.env` in the `server/` directory:
+```env
+PORT=8000
+MONGODB_URL=your_mongodb_connection_string
+JWT_SECRET=your_jwt_signing_secret
+OPENROUTER_API_KEY=your_openrouter_api_key
+RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+```
+
+### 2. Frontend (`/client/.env`)
+Create a file named `.env` in the `client/` directory:
+```env
+VITE_FIREBASE_APIKEY=your_firebase_api_key
+VITE_RAZORPAY_KEY_ID=your_razorpay_key_id
+```
 
 ---
 
-### 1. Clone the Repository
+## 🚀 Installation & Setup
 
+Follow these steps to run the application locally.
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- [MongoDB](https://www.mongodb.com/) instance (MongoDB Atlas or local setup)
+- Git
+
+### Step 1: Clone the Repository
 ```bash
 git clone https://github.com/aditya-hariom/interviewIQ.AI.git
 cd interviewIQ.AI
 ```
 
----
-
-### 2. Setup Backend (`server`)
-
-1. Navigate to the `server` directory:
+### Step 2: Configure & Start Backend Server
+1. Navigate to the `server` folder:
    ```bash
    cd server
    ```
-
 2. Install dependencies:
    ```bash
    npm install
    ```
-
-3. Create a `.env` file inside the `server/` folder:
-   ```env
-   PORT=8000
-   MONGODB_URL=your_mongodb_connection_string
-   JWT_SECRET=your_jwt_secret_key
-   OPENROUTER_API_KEY=your_openrouter_api_key
-   RAZORPAY_KEY_ID=your_razorpay_key_id
-   RAZORPAY_KEY_SECRET=your_razorpay_key_secret
-   ```
-
-4. Start the backend development server:
+3. Set up `server/.env` as described in the [Environment Variables](#-environment-variables) section.
+4. Run the server in development mode:
    ```bash
    npm run dev
    ```
-   > Server will run at `http://localhost:8000`.
+   *The server will run on `http://localhost:8000` (or your configured `PORT`).*
 
----
-
-### 3. Setup Frontend (`client`)
-
-1. Open a new terminal and navigate to the `client` directory:
+### Step 3: Configure & Start Frontend Client
+1. Open a new terminal and navigate to the `client` folder:
    ```bash
    cd client
    ```
-
 2. Install dependencies:
    ```bash
    npm install
    ```
-
-3. Create a `.env` file inside the `client/` folder:
-   ```env
-   VITE_FIREBASE_APIKEY=your_firebase_api_key
-   VITE_RAZORPAY_KEY_ID=your_razorpay_key_id
-   ```
-
-4. Start the Vite development server:
+3. Set up `client/.env` as described in the [Environment Variables](#-environment-variables) section.
+4. Run the frontend in development mode:
    ```bash
    npm run dev
    ```
-   > Client will run at `http://localhost:5173`.
+   *The app will run on `http://localhost:5173`.*
 
 ---
 
-## 🔐 Environment Variables
+## 🔄 User Journey & Core Flow
 
-### Backend (`server/.env`)
-| Variable | Description |
-| :--- | :--- |
-| `PORT` | Port number on which the Express server runs (default: `8000`) |
-| `MONGODB_URL` | MongoDB connection URI string |
-| `JWT_SECRET` | Secret key used for signing and verifying JWT tokens |
-| `OPENROUTER_API_KEY` | API Key from OpenRouter for resume parsing, question generation & evaluation |
-| `RAZORPAY_KEY_ID` | Razorpay Key ID for creating payment orders (optional if not testing payments) |
-| `RAZORPAY_KEY_SECRET` | Razorpay Key Secret for order creation and signature verification |
-
-### Frontend (`client/.env`)
-| Variable | Description |
-| :--- | :--- |
-| `VITE_FIREBASE_APIKEY` | Firebase Web API key for Google authentication |
-| `VITE_RAZORPAY_KEY_ID` | Public Razorpay Key ID used by the Checkout modal |
-
----
-
-## 🔌 API Endpoints
-
-| Group | Method & Path | Description |
-| :--- | :--- | :--- |
-| **Auth** | `POST /api/auth/google` | Authenticate/create user from Google Sign-In and set JWT cookie |
-| **Auth** | `GET /api/auth/logout` | Clear auth cookie |
-| **User** | `GET /api/user/current-user` | Fetch logged-in user profile and credit balance |
-| **Interview** | `POST /api/interview/resume` | Upload & parse PDF resume into role, experience, projects, and skills |
-| **Interview** | `POST /api/interview/generate-questions` | Deduct 50 credits and generate 5 tailored interview questions |
-| **Interview** | `POST /api/interview/submit-answer` | Evaluate candidate answer and return score & feedback |
-| **Interview** | `POST /api/interview/finish` | Finalize interview and compute overall report metrics |
-| **Interview** | `GET /api/interview/get-interview` | List past interviews for the authenticated user |
-| **Interview** | `GET /api/interview/report/:id` | Fetch detailed report for a specific interview |
-| **Payment** | `POST /api/payment/order` | Create a Razorpay order for credit top-up |
-| **Payment** | `POST /api/payment/verify` | Verify Razorpay signature and credit user account |
+```mermaid
+graph TD
+    A[Sign in with Google OAuth] --> B[Dashboard / Home]
+    B --> C[Configure Interview Settings]
+    C -->|Optional| D[Upload Resume PDF]
+    D -->|AI Extracts Profile| E[Generate Questions]
+    C -->|Manual Inputs| E
+    E --> F[Start Interactive Session]
+    F --> G[Avatar Speaks Question]
+    G --> H[Candidate Speaks/Types Response]
+    H -->|Submit Answer| I[Real-time AI Feedback]
+    I --> J{Next Question?}
+    J -->|Yes| G
+    J -->|No| K[Finish Session]
+    K --> L[Generate Analytics Report]
+    L --> M[Export Performance PDF]
+```
 
 ---
 
-## 🛣️ Roadmap
+## 📡 API Reference
 
-- [x] 🎙️ Voice & Speech-to-Text integration for realistic spoken interviews
-- [x] 📑 Downloadable PDF interview performance reports
-- [x] 📈 Interview history & analytics dashboard
-- [x] 💳 Razorpay credit purchase integration
-- [ ] 📹 Webcam-based body language & eye-contact analysis
-- [ ] 💻 In-browser coding editor & compiler for live coding rounds
+### 🔐 Authentication (`/api/auth`)
+* `POST /google` - Processes Google authentication details from the frontend client, creates or fetches the user, and sets an HTTP-only JWT cookie.
+* `GET /logout` - Clears the authentication token cookie.
+
+### 👤 User Information (`/api/user`)
+* `GET /current-user` - Fetches profile details and remaining credits for the currently authenticated user.
+
+### 🎙️ Interview Operations (`/api/interview`)
+* `POST /resume` - Uploads a PDF resume, extracts text with `pdfjs-dist`, and uses `openai/gpt-4o-mini` to extract role, experience, skills, and projects.
+* `POST /generate-questions` - Generates 5 tailored questions (`easy`, `medium`, `hard`) and deducts 50 credits from the user's account.
+* `POST /submit-answer` - Submits a candidate's answer for evaluation and returns AI feedback and scores.
+* `POST /finish` - Computes aggregate scores (confidence, communication, correctness) and marks the interview as completed.
+* `GET /get-interview` - Lists past interviews for the authenticated user.
+* `GET /report/:id` - Fetches detailed score breakdowns for a specific interview.
+
+### 💳 Payment Integration (`/api/payment`)
+* `POST /order` - Creates a new payment order using the Razorpay SDK.
+* `POST /verify` - Validates the HMAC-SHA256 payment signature from Razorpay and increments user credits on success.
 
 ---
 
@@ -248,5 +267,7 @@ This project is licensed under the [ISC License](https://opensource.org/licenses
 ---
 
 <div align="center">
-  <sub>Built with ❤️ by <a href="https://github.com/aditya-hariom">aditya-hariom</a></sub>
+
+### Built with ❤️ by [aditya-hariom](https://github.com/aditya-hariom)
+
 </div>
