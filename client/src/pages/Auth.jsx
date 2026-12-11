@@ -1,9 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { VscRobot } from "react-icons/vsc";
 import { IoSparkles } from "react-icons/io5";
 import { motion } from "motion/react";
 import { FcGoogle } from "react-icons/fc";
-import { linkWithCredential, signInWithPopup } from "firebase/auth";
+import { signInWithPopup } from "firebase/auth";
 import { auth, provider } from "../utils/firebase";
 import { serverUrl } from "../App";
 import axios from "axios";
@@ -14,13 +14,18 @@ import { useNavigate } from "react-router-dom";
 function Auth({ isModel = false }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleGoogleAuth = async () => {
+    if (loading) return;
+    setErrorMsg("");
+    setLoading(true);
     try {
       const response = await signInWithPopup(auth, provider);
-      let User = response.user;
-      let name = User.displayName;
-      let email = User.email;
+      const user = response.user;
+      const name = user.displayName || user.email?.split("@")[0] || "User";
+      const email = user.email;
       const result = await axios.post(
         serverUrl + "/api/auth/google",
         { name, email },
@@ -29,11 +34,17 @@ function Auth({ isModel = false }) {
       dispatch(setUserData(result.data));
       navigate("/");
     } catch (error) {
-      // Don't log if user simply closed the popup
       if (error.code !== "auth/popup-closed-by-user") {
         console.log(error);
+        setErrorMsg(
+          error.response?.data?.message ||
+            error.message ||
+            "Google sign-in failed. Please try again."
+        );
       }
       dispatch(setUserData(null));
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -72,15 +83,22 @@ function Auth({ isModel = false }) {
           unlock detailed performance insights.
         </p>
 
+        {errorMsg && (
+          <p className="text-red-500 text-xs sm:text-sm text-center mb-4">
+            {errorMsg}
+          </p>
+        )}
+
         <motion.button
           onClick={handleGoogleAuth}
+          disabled={loading}
           whileHover={{ opacity: 0.9, scale: 1.03 }}
           whileTap={{ opacity: 1, scale: 0.98 }}
           className="w-full flex items-center justify-center
-            gap-3 py-3 bg-black text-white rounded-full shadow-md"
+            gap-3 py-3 bg-black text-white rounded-full shadow-md disabled:opacity-60"
         >
           <FcGoogle size={20} />
-          Continue with Google
+          {loading ? "Signing in..." : "Continue with Google"}
         </motion.button>
       </motion.div>
     </div>

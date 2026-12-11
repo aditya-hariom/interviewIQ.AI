@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 const userSchema = new mongoose.Schema({
     name:{
         type:String,
-        reuqired:true
+        required:true
     },
     email:{
         type:String,
@@ -12,7 +12,7 @@ const userSchema = new mongoose.Schema({
     },
     credits:{
         type:Number,
-        default:1000
+        default:100
     }
 
 },{timestamps:true})

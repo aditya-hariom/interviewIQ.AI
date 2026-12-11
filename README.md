@@ -10,11 +10,12 @@
 [![Express](https://img.shields.io/badge/Express-5.x-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47a248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![OpenRouter](https://img.shields.io/badge/AI-OpenRouter%20API-7c3aed?style=flat-square)](https://openrouter.ai/)
+[![Razorpay](https://img.shields.io/badge/Payments-Razorpay-02042b?style=flat-square&logo=razorpay&logoColor=3395ff)](https://razorpay.com/)
 [![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg?style=flat-square)](https://opensource.org/licenses/ISC)
 
-**Master your next tech interview with intelligent, AI-powered mock interviews and instant performance feedback.**
+**Master your next tech interview with intelligent, AI-powered mock interviews, real-time voice avatars, and instant PDF performance reports.**
 
-[Features](#-features) • [Tech Stack](#-tech-stack) • [Getting Started](#-getting-started) • [Environment Variables](#-environment-variables) • [Project Structure](#-project-structure) • [Roadmap](#-roadmap)
+[Features](#-features) • [Tech Stack](#-tech-stack) • [Project Structure](#-project-structure) • [Getting Started](#-getting-started) • [Environment Variables](#-environment-variables) • [API Endpoints](#-api-endpoints) • [Roadmap](#-roadmap)
 
 </div>
 
@@ -22,39 +23,48 @@
 
 ## 📖 Overview
 
-**InterviewIQ.AI** is a full-stack, AI-powered mock interview platform designed to help job seekers crack technical and behavioral interviews. By simulating real-world interview scenarios tailored to specific job roles, descriptions, and resumes, InterviewIQ provides real-time question generation and detailed post-interview evaluation reports.
+**InterviewIQ.AI** is a full-stack, AI-powered mock interview platform designed to help job seekers practice technical and HR/behavioral interviews. By combining PDF resume parsing, tailored question generation, synchronized voice-and-video AI avatars with speech-to-text input, instant answer evaluation, interactive analytics, downloadable PDF reports, and Razorpay credit top-ups, InterviewIQ simulates realistic interview rounds from end to end.
 
 ---
 
 ## ✨ Features
 
-- 🎯 **Tailored Interview Setup**: Customize interview sessions by job role, experience level, tech stack, and job description.
-- 📄 **Resume PDF Parsing**: Upload your resume in PDF format; the backend parses your background to generate personalized questions.
-- 🤖 **Interactive AI Interviewer**: Dynamic question-answer flow powered by LLM models via OpenRouter.
-- 📊 **Detailed Evaluation & Feedback**: Instant scoring, identification of key strengths, improvement areas, and tailored recommendations.
-- 🔐 **Secure Authentication**: JWT-based cookie authentication alongside Firebase authentication support.
-- 🎨 **Modern & Fluid UI**: Built with React 19, Tailwind CSS v4, and interactive animations powered by Motion (Framer Motion).
-- 🗄️ **Persistent Interview History**: Saves all interview sessions, questions, user answers, and AI feedback to MongoDB.
+- 🎯 **Tailored Interview Setup**: Customize interview sessions by job role, experience level, and interview mode (`Technical` or `HR`).
+- 📄 **Resume PDF Parsing**: Upload your resume PDF; the backend extracts text with `pdfjs-dist` and parses role, experience, projects, and skills via OpenRouter AI to personalize questions.
+- 🎙️ **Interactive Voice & Video AI Interviewer**:
+  - Animated male/female AI avatars synchronized with browser **Web Speech API** (`speechSynthesis` for spoken questions/feedback and `webkitSpeechRecognition` for live voice-to-text answers, with mic toggle).
+  - Timed questions progressing from easy to hard.
+- 📊 **Real-Time Evaluation & Analytics Dashboard**:
+  - Instant feedback and scoring (`0–10`) across **Confidence**, **Communication**, and **Correctness**.
+  - Interactive score trend chart (`Recharts`) and circular overall performance indicator (`react-circular-progressbar`).
+- 📑 **Downloadable PDF Performance Reports**: Export structured A4 interview reports with overall score, skill breakdown, advice, and a question-by-question feedback table (`jsPDF` + `jspdf-autotable`).
+- 🗄️ **Persistent Interview History**: View all past interviews (`/history`) and reopen full analytics reports (`/report/:id`) stored in MongoDB.
+- 🔐 **Google + JWT Cookie Authentication**: Firebase Google Sign-In paired with HTTP-only JWT session cookies.
+- 💳 **Credits & Razorpay Payments**: Built-in credit system (50 credits per interview) with a `/pricing` page and Razorpay checkout + HMAC-SHA256 payment verification (`Starter Pack`: ₹100 / 150 credits, `Pro Pack`: ₹500 / 650 credits).
 
 ---
 
 ## 🛠️ Tech Stack
 
 ### Frontend (`/client`)
-- **Framework**: [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
+- **Framework**: [React 19](https://react.dev/) + [Vite 8](https://vitejs.dev/)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
 - **State Management**: [Redux Toolkit](https://redux-toolkit.js.org/) + React-Redux
 - **Routing**: [React Router DOM v7](https://reactrouter.com/)
 - **Animations & Icons**: [Motion](https://motion.dev/) & [React Icons](https://react-icons.github.io/react-icons/)
+- **Charts & Progress UI**: [Recharts](https://recharts.org/) & [react-circular-progressbar](https://www.npmjs.com/package/react-circular-progressbar)
+- **PDF Export**: [jsPDF](https://github.com/parallax/jsPDF) & [jsPDF-AutoTable](https://github.com/simonbengtsson/jsPDF-AutoTable)
 - **HTTP Client**: [Axios](https://axios-http.com/)
-- **Auth Provider**: [Firebase](https://firebase.google.com/)
+- **Auth Provider**: [Firebase Authentication](https://firebase.google.com/)
+- **Browser APIs**: Web Speech API (`SpeechSynthesis`, `webkitSpeechRecognition`)
 
 ### Backend (`/server`)
 - **Runtime**: [Node.js](https://nodejs.org/) (ES Modules)
 - **Framework**: [Express.js 5](https://expressjs.com/)
 - **Database**: [MongoDB](https://www.mongodb.com/) with [Mongoose](https://mongoosejs.com/)
 - **AI Integration**: [OpenRouter API](https://openrouter.ai/)
-- **File Handling & PDF Extraction**: [Multer](https://github.com/expressjs/multer) & [PDF.js](https://mozilla.github.io/pdf.js/)
+- **Payments**: [Razorpay Node SDK](https://razorpay.com/docs/payments/server-integration/nodejs/) + `crypto` signature verification
+- **File Handling & PDF Extraction**: [Multer](https://github.com/expressjs/multer) & [PDF.js (`pdfjs-dist`)](https://mozilla.github.io/pdf.js/)
 - **Security & Tokens**: [JSON Web Tokens (JWT)](https://jwt.io/), [Cookie-Parser](https://github.com/expressjs/cookie-parser), [CORS](https://github.com/expressjs/cors)
 
 ---
@@ -63,31 +73,32 @@
 
 ```text
 interviewIQ.AI/
-├── client/                     # Frontend Application (React + Vite)
-│   ├── public/                 # Static assets
+├── client/                         # Frontend Application (React + Vite)
+│   ├── public/                     # Static assets
 │   ├── src/
-│   │   ├── assets/             # Images and design assets
-│   │   ├── components/         # Reusable UI components (Navbar, Footer, Step1SetUp, etc.)
-│   │   ├── pages/              # Route pages (Home, Auth, InterviewPage, etc.)
-│   │   ├── redux/              # Redux slices and store configuration
-│   │   ├── utils/              # Helper utilities and Firebase config
-│   │   ├── App.jsx             # App routes and user auth state check
-│   │   ├── main.jsx            # React root entry point
-│   │   └── index.css           # Global Tailwind CSS styles
+│   │   ├── assets/                 # Images and AI avatar videos (Videos/)
+│   │   ├── components/             # UI components (Navbar, Footer, AuthModel, Step1SetUp, Step2Interview, Step3Report, Timer)
+│   │   ├── pages/                  # Route pages (Home, Auth, InterviewPage, InterviewHistory, InterviewReport, Pricing)
+│   │   ├── redux/                  # Redux store and userSlice
+│   │   ├── utils/                  # Firebase config & helpers
+│   │   ├── App.jsx                 # App routes and auth hydration
+│   │   ├── main.jsx                # React root entry point
+│   │   └── index.css               # Global Tailwind CSS styles
+│   ├── index.html
 │   ├── package.json
 │   └── vite.config.js
 │
-├── server/                     # Backend API (Node.js + Express)
-│   ├── config/                 # Database connection & token generators
-│   ├── controllers/            # Route controllers (Auth, User, Interview)
-│   ├── middlewares/            # Auth and upload middlewares
-│   ├── models/                 # Mongoose schemas (User, Interview, etc.)
-│   ├── routes/                 # Express API routes
-│   ├── services/               # OpenRouter AI services
-│   ├── index.js                # Server entry point
+├── server/                         # Backend API (Node.js + Express)
+│   ├── config/                     # MongoDB connection & JWT token helper
+│   ├── controllers/                # Route controllers (auth, user, interview, payment)
+│   ├── middlewares/                # Auth (isAuth) and Multer upload middlewares
+│   ├── models/                     # Mongoose schemas (User, Interview, Payment)
+│   ├── routes/                     # Express API routes (auth, user, interview, payment)
+│   ├── services/                   # OpenRouter AI & Razorpay services
+│   ├── index.js                    # Server entry point
 │   └── package.json
 │
-└── README.md                   # Project documentation
+└── README.md                       # Project documentation
 ```
 
 ---
@@ -130,6 +141,8 @@ cd interviewIQ.AI
    MONGODB_URL=your_mongodb_connection_string
    JWT_SECRET=your_jwt_secret_key
    OPENROUTER_API_KEY=your_openrouter_api_key
+   RAZORPAY_KEY_ID=your_razorpay_key_id
+   RAZORPAY_KEY_SECRET=your_razorpay_key_secret
    ```
 
 4. Start the backend development server:
@@ -155,6 +168,7 @@ cd interviewIQ.AI
 3. Create a `.env` file inside the `client/` folder:
    ```env
    VITE_FIREBASE_APIKEY=your_firebase_api_key
+   VITE_RAZORPAY_KEY_ID=your_razorpay_key_id
    ```
 
 4. Start the Vite development server:
@@ -173,22 +187,44 @@ cd interviewIQ.AI
 | `PORT` | Port number on which the Express server runs (default: `8000`) |
 | `MONGODB_URL` | MongoDB connection URI string |
 | `JWT_SECRET` | Secret key used for signing and verifying JWT tokens |
-| `OPENROUTER_API_KEY` | API Key from OpenRouter for generating interview questions & feedback |
+| `OPENROUTER_API_KEY` | API Key from OpenRouter for resume parsing, question generation & evaluation |
+| `RAZORPAY_KEY_ID` | Razorpay Key ID for creating payment orders (optional if not testing payments) |
+| `RAZORPAY_KEY_SECRET` | Razorpay Key Secret for order creation and signature verification |
 
 ### Frontend (`client/.env`)
 | Variable | Description |
 | :--- | :--- |
-| `VITE_FIREBASE_APIKEY` | Firebase Web API key for authentication services |
+| `VITE_FIREBASE_APIKEY` | Firebase Web API key for Google authentication |
+| `VITE_RAZORPAY_KEY_ID` | Public Razorpay Key ID used by the Checkout modal |
+
+---
+
+## 🔌 API Endpoints
+
+| Group | Method & Path | Description |
+| :--- | :--- | :--- |
+| **Auth** | `POST /api/auth/google` | Authenticate/create user from Google Sign-In and set JWT cookie |
+| **Auth** | `GET /api/auth/logout` | Clear auth cookie |
+| **User** | `GET /api/user/current-user` | Fetch logged-in user profile and credit balance |
+| **Interview** | `POST /api/interview/resume` | Upload & parse PDF resume into role, experience, projects, and skills |
+| **Interview** | `POST /api/interview/generate-questions` | Deduct 50 credits and generate 5 tailored interview questions |
+| **Interview** | `POST /api/interview/submit-answer` | Evaluate candidate answer and return score & feedback |
+| **Interview** | `POST /api/interview/finish` | Finalize interview and compute overall report metrics |
+| **Interview** | `GET /api/interview/get-interview` | List past interviews for the authenticated user |
+| **Interview** | `GET /api/interview/report/:id` | Fetch detailed report for a specific interview |
+| **Payment** | `POST /api/payment/order` | Create a Razorpay order for credit top-up |
+| **Payment** | `POST /api/payment/verify` | Verify Razorpay signature and credit user account |
 
 ---
 
 ## 🛣️ Roadmap
 
-- [ ] 🎙️ Voice & Speech-to-Text integration for realistic spoken interviews
-- [ ] 📹 Video and body language / confidence analysis
+- [x] 🎙️ Voice & Speech-to-Text integration for realistic spoken interviews
+- [x] 📑 Downloadable PDF interview performance reports
+- [x] 📈 Interview history & analytics dashboard
+- [x] 💳 Razorpay credit purchase integration
+- [ ] 📹 Webcam-based body language & eye-contact analysis
 - [ ] 💻 In-browser coding editor & compiler for live coding rounds
-- [ ] 📑 Downloadable PDF interview performance reports
-- [ ] 📈 Interview readiness tracker and progress analytics over time
 
 ---
 
