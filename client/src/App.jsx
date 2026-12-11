@@ -11,7 +11,11 @@ import InterviewHistory from './pages/InterviewHistory'
 import Pricing from './pages/Pricing'
 import InterviewReport from './pages/InterviewReport'
 
-export const serverUrl = "http://localhost:8000"
+export const serverUrl =
+  import.meta.env.VITE_SERVER_URL ||
+  (import.meta.env.DEV
+    ? "http://localhost:8000"
+    : "https://interviewiq-ai-oa2n.onrender.com");
 
 function App() {
 
