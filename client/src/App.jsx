@@ -15,7 +15,7 @@ export const serverUrl =
   import.meta.env.VITE_SERVER_URL ||
   (import.meta.env.DEV
     ? "http://localhost:8000"
-    : "https://interviewiq-ai-oa2n.onrender.com");
+    : "https://interviewiq-ai-1-60o1.onrender.com");
 
 function App() {
 
